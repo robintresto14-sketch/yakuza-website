@@ -1,0 +1,106 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color: #eee;
+}
+
+.hero {
+    background: #111;
+    height: 100vh;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.75);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay h1 {
+    font-size: 5rem;
+    letter-spacing: 12px;
+}
+
+.overlay p {
+    font-size: 1.4rem;
+    color: #b30000;
+}
+
+section {
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h2 {
+    color: #b30000;
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    gap: 20px;
+}
+
+.gallery img {
+    width: 50%;
+    border-radius: 10px;
+}
+
+.application form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 12px;
+    background: #1a1a1a;
+    border: none;
+    border-radius: 5px;
+    color: white;
+}
+
+button {
+    background: #b30000;
+    color: white;
+    padding: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: red;
+}
+
+.discord {
+    margin-top: 20px;
+}
+
+.discord a {
+    background: #b30000;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.discord a:hover {
+    background: red;
+}
+
+.hint {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+footer {
+    background: #050505;
+    text-align: center;
+    padding: 20px;
+}

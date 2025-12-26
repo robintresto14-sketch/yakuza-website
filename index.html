@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Yakuza | Elevate Roleplay</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hero">
+        <div class="overlay">
+            <h1>YAKUZA</h1>
+            <p>Elevate Roleplay</p>
+
+            <div class="discord">
+                <a href="https://discord.gg/DEIN_INVITE" target="_blank">
+                    Discord beitreten
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <h2>Über die Yakuza</h2>
+        <p>
+            Die Yakuza ist eine organisierte Untergrundfraktion auf dem Elevate Roleplay Server.
+            Loyalität, Disziplin und Stärke stehen an erster Stelle.
+        </p>
+    </section>
+
+    <section>
+        <h2>Einblicke</h2>
+        <div class="gallery">
+            <img src="yakuza1.jpg" alt="Yakuza Einsatz">
+            <img src="yakuza2.jpg" alt="Yakuza Fuhrpark">
+        </div>
+    </section>
+
+    <section class="application">
+        <h2>Yakuza Bewerbung</h2>
+
+        <form id="yakuzaForm">
+            <input type="text" id="name" placeholder="IC Name" required>
+            <input type="number" id="age" placeholder="Alter (IC)" required>
+            <input type="text" id="discordName" placeholder="Discord Name" required>
+            <textarea id="reason" placeholder="Warum möchtest du zur Yakuza?" required></textarea>
+            <textarea id="experience" placeholder="RP-Erfahrung"></textarea>
+            <button type="submit">Bewerbung absenden</button>
+        </form>
+
+        <p class="hint">Bewerbungen werden direkt an die Yakuza-Leitung gesendet.</p>
+    </section>
+
+    <footer>
+        <p>© 2025 Yakuza • Elevate Roleplay</p>
+    </footer>
+
+<script>
+const webhookURL = "HIER_DEIN_WEBHOOK_LINK";
+
+document.getElementById("yakuzaForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const data = {
+        username: "Yakuza Bewerbungen",
+        embeds: [{
+            title: "Neue Yakuza Bewerbung",
+            color: 11730954,
+            fields: [
+                { name: "IC Name", value: name.value, inline: true },
+                { name: "Alter", value: age.value, inline: true },
+                { name: "Discord", value: discordName.value },
+                { name: "Motivation", value: reason.value },
+                { name: "RP-Erfahrung", value: experience.value || "Keine Angabe" }
+            ],
+            timestamp: new Date()
+        }]
+    };
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    }).then(() => {
+        alert("Bewerbung erfolgreich gesendet!");
+        document.getElementById("yakuzaForm").reset();
+    });
+});
+</script>
+
+</body>
+</html>
